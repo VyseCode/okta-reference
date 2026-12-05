@@ -204,7 +204,7 @@ async function seed() {
           lastLoginAt: new Date(Date.now() - Math.floor(Math.random() * 8) * 86_400_000),
         },
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
     );
   }
 
@@ -224,7 +224,7 @@ async function seed() {
           assignmentCount: Math.floor(Math.random() * 240) + 35,
         },
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
     );
   }
 
@@ -244,7 +244,7 @@ async function seed() {
           members,
         },
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
     );
   }
 
@@ -252,7 +252,7 @@ async function seed() {
     await PolicyModel.findOneAndUpdate(
       { name: policy.name, type: policy.type },
       { $setOnInsert: policy },
-      { upsert: true, new: true, setDefaultsOnInsert: true },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
     );
   }
 
@@ -272,12 +272,12 @@ async function seed() {
           targetType,
           outcome,
           severity,
-          description,
+          description: `${title}. ${description}`,
           published: new Date(now - (index + 2) * 17 * 60_000),
           clientIp: "127.0.0.1",
         },
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
     );
   }
 

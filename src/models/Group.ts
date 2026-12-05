@@ -1,4 +1,4 @@
-import { model, models, Schema, type InferSchemaType } from "mongoose";
+import { model, models, Schema, type InferSchemaType, type Model } from "mongoose";
 
 const groupSchema = new Schema(
   {
@@ -10,7 +10,7 @@ const groupSchema = new Schema(
   { timestamps: true, versionKey: false },
 );
 
-groupSchema.index({ name: 1 }, { unique: true });
-
 export type GroupDocument = InferSchemaType<typeof groupSchema>;
-export const GroupModel = models.Group || model("Group", groupSchema);
+export const GroupModel =
+  (models.Group as Model<GroupDocument> | undefined) ||
+  model<GroupDocument>("Group", groupSchema);

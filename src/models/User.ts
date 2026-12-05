@@ -1,4 +1,4 @@
-import { model, models, Schema, type InferSchemaType } from "mongoose";
+import { model, models, Schema, type InferSchemaType, type Model } from "mongoose";
 
 const userSchema = new Schema(
   {
@@ -15,8 +15,8 @@ const userSchema = new Schema(
 );
 
 userSchema.index({ lastName: 1, firstName: 1 });
-userSchema.index({ email: 1 }, { unique: true });
 
 export type UserDocument = InferSchemaType<typeof userSchema>;
 export const UserModel =
-  models.User || model("User", userSchema);
+  (models.User as Model<UserDocument> | undefined) ||
+  model<UserDocument>("User", userSchema);

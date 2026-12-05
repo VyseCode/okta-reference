@@ -1,4 +1,4 @@
-import { model, models, Schema, type InferSchemaType } from "mongoose";
+import { model, models, Schema, type InferSchemaType, type Model } from "mongoose";
 
 const ruleSchema = new Schema(
   {
@@ -28,4 +28,6 @@ policySchema.index({ type: 1, priority: 1 });
 policySchema.index({ name: 1, type: 1 }, { unique: true });
 
 export type PolicyDocument = InferSchemaType<typeof policySchema>;
-export const PolicyModel = models.Policy || model("Policy", policySchema);
+export const PolicyModel =
+  (models.Policy as Model<PolicyDocument> | undefined) ||
+  model<PolicyDocument>("Policy", policySchema);

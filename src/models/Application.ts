@@ -1,4 +1,4 @@
-import { model, models, Schema, type InferSchemaType } from "mongoose";
+import { model, models, Schema, type InferSchemaType, type Model } from "mongoose";
 
 const applicationSchema = new Schema(
   {
@@ -23,4 +23,5 @@ applicationSchema.index({ name: 1 });
 
 export type ApplicationDocument = InferSchemaType<typeof applicationSchema>;
 export const ApplicationModel =
-  models.Application || model("Application", applicationSchema);
+  (models.Application as Model<ApplicationDocument> | undefined) ||
+  model<ApplicationDocument>("Application", applicationSchema);

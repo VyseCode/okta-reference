@@ -1,4 +1,4 @@
-import { model, models, Schema, type InferSchemaType } from "mongoose";
+import { model, models, Schema, type InferSchemaType, type Model } from "mongoose";
 
 const systemLogSchema = new Schema(
   {
@@ -27,4 +27,5 @@ systemLogSchema.index({ outcome: 1, published: -1 });
 
 export type SystemLogDocument = InferSchemaType<typeof systemLogSchema>;
 export const SystemLogModel =
-  models.SystemLog || model("SystemLog", systemLogSchema);
+  (models.SystemLog as Model<SystemLogDocument> | undefined) ||
+  model<SystemLogDocument>("SystemLog", systemLogSchema);
