@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
+import { DashboardView } from "@/components/dashboard-view";
 
 const metrics = [
   {
@@ -68,6 +69,7 @@ const events = [
 ];
 
 export default function DashboardPage() {
+  return <DashboardView />;
   return (
     <>
       <div className="page-header dashboard-heading">
