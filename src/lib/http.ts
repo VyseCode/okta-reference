@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { unstable_rethrow } from "next/navigation";
 import { z, type ZodType } from "zod";
 
 export class HttpError extends Error {
@@ -28,6 +29,8 @@ export async function parseBody<T>(request: Request, schema: ZodType<T>): Promis
 }
 
 export function routeError(error: unknown) {
+  unstable_rethrow(error);
+
   if (error instanceof HttpError) {
     return NextResponse.json(
       { error: error.message, ...(error.details ? { details: error.details } : {}) },

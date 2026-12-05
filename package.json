@@ -8,7 +8,8 @@
     "start": "next start --hostname 127.0.0.1 --port 4011",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "seed": "tsx scripts/seed.ts"
+    "seed": "tsx scripts/seed.ts",
+    "smoke:browser": "tsx scripts/browser-smoke.ts"
   },
   "dependencies": {
     "mongoose": "9.13.2",
@@ -24,6 +25,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "playwright": "1.65.2",
     "tailwindcss": "4.3.3",
     "tsx": "^4.20.6",
     "typescript": "^5"
